@@ -7,6 +7,13 @@ from tkinter import filedialog
 from PIL import Image
 import customtkinter as ctk
 
+import sys
+
+def resource_path(relative_path):
+    """Devuelve la ruta correcta tanto en Python normal como en --onefile."""
+    base = getattr(sys, "_MEIPASS", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    return os.path.join(base, relative_path)
+
 from config import cargar_config, guardar_config
 from converter import (
     actualizar_sounds_json,
@@ -22,11 +29,7 @@ from ui.modals import AlertaModal
 from ui.settings_modal import SettingsModal
 
 OPCION_EXPLORAR = "+ Explorar otra carpeta..."
-ICONS_DIR = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-    "assets",
-    "icons",
-)
+ICONS_DIR = resource_path(os.path.join("assets", "icons"))
 
 ctk.set_appearance_mode("dark")
 
@@ -761,9 +764,12 @@ class ConversorMCApp(ctk.CTk):
         if modo_cookies == "Archivo Manual" and ruta_config and os.path.exists(ruta_config):
             ruta_cookies = ruta_config
         elif modo_cookies == "Archivo Manual":
-            ruta_cookies = os.path.join(
-                os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "cookies.txt"
+            base_app = (
+                os.path.dirname(sys.executable)
+                if getattr(sys, "frozen", False)
+                else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
             )
+            ruta_cookies = os.path.join(base_app, "cookies.txt")
         else:
             ruta_cookies = ""  # "No usar"
 
