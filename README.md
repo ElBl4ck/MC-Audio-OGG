@@ -90,3 +90,7 @@ El ejecutable se generará en `dist/MC Audio/MC Audio.exe`.
 Si YouTube te pide verificación o el audio tiene restricción de edad:
 1. Exporta tus cookies usando la extensión [**Get cookies.txt LOCALLY**](https://github.com/kairi003/Get-cookies.txt-LOCALLY) en formato Netscape.
 2. En la app, abre **Ajustes → Cookies**, cambia el modo a **Archivo Manual** y selecciona tu archivo `.txt`.
+
+## Créditos e inspiración
+
+El diseño de la interfaz y el sistema de personalización de temas están inspirados en **DowP**.
