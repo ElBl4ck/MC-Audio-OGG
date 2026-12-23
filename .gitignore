@@ -1,0 +1,14 @@
+# Archivos generados por PyInstaller
+build/
+dist/
+*.spec
+
+# Configuración y archivos personales (¡muy importante!)
+config_conversor.json
+custom_themes.json
+cookies.txt
+*.log
+
+# Caché de Python
+__pycache__/
+*.pyc
